@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Edit
+{% endblock %}
+
+{% block body %}
+	<div class="container" id="topdiv5">
+		<h5 class="card-title">Edit your Product</h5>
+		<form action="{{ url_for('edit', pro_id = result.pro_id) }}" method="POST">
+			<div class="form-group">
+	    		<label for="exampleFormControlTextarea1">Category</label>
+	    		<textarea class="form-control" id="exampleFormControlTextarea1" rows="1"name="category" required>{{result.category}}</textarea>
+	  		</div>
+	  		<div class="form-group">
+	    		<label for="exampleFormControlTextarea1">Name</label>
+	    		<textarea class="form-control" id="exampleFormControlTextarea1" rows="1" name="pro_name" required>{{result.name}}</textarea>
+	  		</div>
+	  		<div class="form-group">
+	    		<label for="exampleFormControlTextarea1">Description</label>
+	    		<textarea class="form-control" id="exampleFormControlTextarea1" rows="1" name="description" required>{{result.description}}</textarea>
+	  		</div>
+			<div class="form-group">
+				<label for="exampleFormControlSelect1">Price Range</label>
+	    		<select class="form-control" name="price_range">
+					<option value="£10-£50">£10-£50</option>
+				    <option value="£50-£100">£50-£100</option>
+				    <option value="£100-£200">£100-£200</option>
+				    <option value="£200-£500">£200-£500</option>
+				    <option value="£500-£1000">£500-£1000</option>
+	    		</select>
+	  		</div>
+	  		<div class="form-group">
+	    		<label for="exampleFormControlTextarea1">Comments</label>
+	    		<textarea class="form-control" id="exampleFormControlTextarea1" rows="1" name="comments" required>{{result.comments}}</textarea>
+	  		</div>
+	  		<button type="submit" class="btn btn-primary">Done</button>
+		</form>
+		<form action="{{ url_for('delete', pro_id=result.pro_id) }}" method="POST">
+            <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+	</div>
+{% endblock %}

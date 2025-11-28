@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Landing page
+{% endblock %}
+
+{% block body %}
+	<div class="container" id="topdiv6">
+		<nav class="navbar navbar-light bg-light">
+			<span class="navbar-brand mb-0 h1">House of Arts</span>
+			<a class="my-2 my-sm-0" href="{{url_for('user_signup')}}">New Member?</a>
+			<a href="{{url_for('user_login')}}">Already you a member ?</a>
+            <a class="my-2 my-sm-0" href="{{url_for('signup')}}">Are you a Merchant?</a>
+		</nav>
+	</div>
+    <div class="card" id="topdiv0">
+        <img src="/static/images/houseofarts.jpg" alt="welcome card" width="766px" height="400px">
+    </div>
+{% endblock %}
