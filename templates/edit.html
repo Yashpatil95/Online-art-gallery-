@@ -1,43 +1,6 @@
-{% extends "layout.html" %}
-
-{% block title %}
-    Edit
-{% endblock %}
-
-{% block body %}
-	<div class="container" id="topdiv5">
-		<h5 class="card-title">Edit your Product</h5>
-		<form action="{{ url_for('edit', pro_id = result.pro_id) }}" method="POST">
-			<div class="form-group">
-	    		<label for="exampleFormControlTextarea1">Category</label>
-	    		<textarea class="form-control" id="exampleFormControlTextarea1" rows="1"name="category" required>{{result.category}}</textarea>
-	  		</div>
-	  		<div class="form-group">
-	    		<label for="exampleFormControlTextarea1">Name</label>
-	    		<textarea class="form-control" id="exampleFormControlTextarea1" rows="1" name="pro_name" required>{{result.name}}</textarea>
-	  		</div>
-	  		<div class="form-group">
-	    		<label for="exampleFormControlTextarea1">Description</label>
-	    		<textarea class="form-control" id="exampleFormControlTextarea1" rows="1" name="description" required>{{result.description}}</textarea>
-	  		</div>
-			<div class="form-group">
-				<label for="exampleFormControlSelect1">Price Range</label>
-	    		<select class="form-control" name="price_range">
-					<option value="£10-£50">£10-£50</option>
-				    <option value="£50-£100">£50-£100</option>
-				    <option value="£100-£200">£100-£200</option>
-				    <option value="£200-£500">£200-£500</option>
-				    <option value="£500-£1000">£500-£1000</option>
-	    		</select>
-	  		</div>
-	  		<div class="form-group">
-	    		<label for="exampleFormControlTextarea1">Comments</label>
-	    		<textarea class="form-control" id="exampleFormControlTextarea1" rows="1" name="comments" required>{{result.comments}}</textarea>
-	  		</div>
-	  		<button type="submit" class="btn btn-primary">Done</button>
-		</form>
-		<form action="{{ url_for('delete', pro_id=result.pro_id) }}" method="POST">
-            <button type="submit" class="btn btn-danger">Delete</button>
-        </form>
-	</div>
-{% endblock %}
+{% extends "layout.html" %}{% block title %}Edit {{ result.name }} — House of Arts{% endblock %}{% block body %}
+<header class="page-header"><div><p class="eyebrow">Seller studio</p><h1>Edit listing.</h1></div><a class="arrow-link" href="{{ url_for('home') }}"><span>←</span> Back to studio</a></header>
+<div class="two-column">
+  <section class="panel panel-pad"><div class="panel-title"><div><p class="eyebrow">Listing details</p><h2>{{ result.name }}</h2></div></div><form class="form-stack" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div><label for="pro_name">Artwork title</label><input id="pro_name" name="pro_name" value="{{ result.name }}" required></div><div><label for="category">Category</label><input id="category" name="category" value="{{ result.category }}" required></div><div><label for="description">Description</label><textarea id="description" name="description">{{ result.description or '' }}</textarea></div><div class="form-grid"><div><label for="price">Price (£)</label><input id="price" type="number" min="0.01" step="0.01" name="price" value="{{ result.price }}" required></div><div><label for="stock">Available quantity</label><input id="stock" type="number" min="0" name="stock" value="{{ result.stock }}" required></div></div><div><label for="comments">Edition or delivery notes</label><input id="comments" name="comments" value="{{ result.comments or '' }}"></div><button class="button button-dark button-full">Save changes</button></form></section>
+  <aside><div class="panel"><img class="edit-preview" src="{{ url_for('static',filename='images/'+result.filename) }}" alt="{{ result.name }}"></div><div class="panel panel-pad danger-zone"><p class="eyebrow">Danger zone</p><h3>Remove this listing</h3><p class="meta">This action permanently removes the artwork from the marketplace.</p><form action="{{ url_for('delete',pro_id=result.pro_id) }}" method="post" onsubmit="return confirm('Delete this artwork?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-danger button-full">Delete artwork</button></form></div></aside>
+</div>{% endblock %}

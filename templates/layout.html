@@ -1,110 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-	<title>{% block title %}E-Commerce Platform{% endblock %}</title>
-	<meta charset="UTF-8">
-	<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-	<meta http-equiv="Pragma" content="no-cache" />
-	<meta http-equiv="Expires" content="0" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-	<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
-	<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
-	<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
-	<script type="text/javascript" src="{{ url_for('static', filename='index.js') }}"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="House of Arts — original work from independent artists.">
+  <title>{% block title %}House of Arts{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='20260806-modern') }}">
 </head>
 <body>
-	<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-		<div class="container">
-			<a class="navbar-brand" href="/">
-				<i class="fas fa-shopping-cart"></i> E-Commerce
-			</a>
-			<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-				<span class="navbar-toggler-icon"></span>
-			</button>
-			<div class="collapse navbar-collapse" id="navbarNav">
-				<ul class="navbar-nav mr-auto">
-					<li class="nav-item">
-						<a class="nav-link" href="/">Home</a>
-					</li>
-					{% if session.username %}
-					<li class="nav-item">
-						<a class="nav-link" href="/home">Dashboard</a>
-					</li>
-					<li class="nav-item">
-						<a class="nav-link" href="/cart">
-							<i class="fas fa-shopping-cart"></i> Cart
-							{% if session.cart %}
-							<span class="badge badge-light">{{ session.cart|length }}</span>
-							{% endif %}
-						</a>
-					</li>
-					{% endif %}
-				</ul>
-				<ul class="navbar-nav ml-auto">
-					{% if not session.username %}
-					<li class="nav-item dropdown">
-						<a class="nav-link dropdown-toggle" href="#" id="authDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-							<i class="fas fa-user"></i> Account
-						</a>
-						<div class="dropdown-menu" aria-labelledby="authDropdown">
-							<a class="dropdown-item" href="/login">Merchant Login</a>
-							<a class="dropdown-item" href="/signup">Merchant Signup</a>
-							<div class="dropdown-divider"></div>
-							<a class="dropdown-item" href="/user_login">Buyer Login</a>
-							<a class="dropdown-item" href="/user_signup">Buyer Signup</a>
-						</div>
-					</li>
-					{% else %}
-					<li class="nav-item">
-						<span class="navbar-text mr-3">
-							<i class="fas fa-user"></i> Welcome, {{ session.username }}!
-						</span>
-					</li>
-					<li class="nav-item">
-						<a class="nav-link" href="/logout">
-							<i class="fas fa-sign-out-alt"></i> Logout
-						</a>
-					</li>
-					{% endif %}
-				</ul>
-			</div>
-		</div>
-	</nav>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="announcement">Curated by creativity. Protected by automated content screening.</div>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="House of Arts home">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span>House of Arts</span>
+      </a>
 
-	<div class="container mt-4">
-		{% with messages = get_flashed_messages(with_categories=true) %}
-			{% if messages %}
-				{% for category, message in messages %}
-					<div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
-						{{ message }}
-						<button type="button" class="close" data-dismiss="alert" aria-label="Close">
-							<span aria-hidden="true">&times;</span>
-						</button>
-					</div>
-				{% endfor %}
-			{% endif %}
-		{% endwith %}
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="{{ url_for('index') }}">Discover</a>
+        {% if current_user and current_user.role == 'merchant' %}<a href="{{ url_for('home') }}">Studio</a>{% endif %}
+        {% if current_user and current_user.role == 'buyer' %}
+          <a href="{{ url_for('orders') }}">Orders</a>
+          <a class="cart-link" href="{{ url_for('view_cart') }}">Bag <span>{{ cart_count }}</span></a>
+        {% endif %}
+      </nav>
 
-		{% block body %}
-		{% endblock %}
-	</div>
+      <div class="account-actions desktop-nav">
+        {% if current_user %}
+          <span class="account-chip">{{ current_user.username }} <small>{{ current_user.role }}</small></span>
+          <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-button">Sign out</button></form>
+        {% else %}
+          <a class="text-button" href="{{ url_for('login') }}">Sell art</a>
+          <a class="button button-dark button-small" href="{{ url_for('user_login') }}">Sign in</a>
+        {% endif %}
+      </div>
 
-	<footer class="bg-dark text-white mt-5 py-4">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-6">
-					<h5>E-Commerce Platform</h5>
-					<p>A modern e-commerce solution built with Flask.</p>
-				</div>
-				<div class="col-md-6 text-md-right">
-					<p>&copy; 2024 E-Commerce Platform. All rights reserved.</p>
-					<p>Built with <i class="fas fa-heart text-danger"></i> using Flask</p>
-				</div>
-			</div>
-		</div>
-	</footer>
+      <details class="mobile-menu">
+        <summary aria-label="Open navigation">Menu</summary>
+        <nav aria-label="Mobile navigation">
+          <a href="{{ url_for('index') }}">Discover</a>
+          {% if current_user and current_user.role == 'merchant' %}<a href="{{ url_for('home') }}">Studio</a>{% endif %}
+          {% if current_user and current_user.role == 'buyer' %}<a href="{{ url_for('orders') }}">Orders</a><a href="{{ url_for('view_cart') }}">Bag ({{ cart_count }})</a>{% endif %}
+          {% if current_user %}<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-button">Sign out</button></form>{% else %}<a href="{{ url_for('login') }}">Sell art</a><a href="{{ url_for('user_login') }}">Sign in</a>{% endif %}
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell page-shell">
+    {% with messages=get_flashed_messages(with_categories=true) %}
+      {% for category,message in messages %}<div class="notice notice-{{ 'error' if category == 'error' else 'success' }}" role="status"><span aria-hidden="true">{{ '!' if category == 'error' else '✓' }}</span><p>{{ message }}</p></div>{% endfor %}
+    {% endwith %}
+    {% block body %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div><a class="brand brand-light" href="{{ url_for('index') }}"><span class="brand-mark">H</span><span>House of Arts</span></a><p>Original art, direct from independent makers.</p></div>
+      <div><p class="footer-label">Marketplace</p><a href="{{ url_for('index') }}">Discover art</a><a href="{{ url_for('signup') }}">Become a seller</a></div>
+      <div><p class="footer-label">Our standard</p><p>Every new listing is screened before publication. Nudity and explicit content are not permitted.</p></div>
+    </div>
+    <div class="shell footer-bottom"><span>© 2026 House of Arts</span><span>Made for artists, not algorithms.</span></div>
+  </footer>
 </body>
 </html>
