@@ -1,5 +1,8 @@
 Flask
-Flask-Session
 Flask-SQLAlchemy
+Flask-WTF
 SQLAlchemy
 python-dotenv
+openai
+Pillow
+pytest

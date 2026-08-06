@@ -1,13 +1,1 @@
-{% extends "layout.html" %}
-
-{% block title %}
-    error
-{% endblock %}
-
-{% block body %}
-	<div class="container">
-		<a href="{{ url_for('index') }}"><h4><\<\Go Back</h4></a>
-		<h1>ERROR!</h1>
-		<h3>{{ message }}</h3>
-	</div>
-{% endblock %}
+{% extends "layout.html" %}{% block title %}Something went wrong — House of Arts{% endblock %}{% block body %}<section class="panel error-card"><span class="error-symbol" aria-hidden="true">!</span><p class="eyebrow">We hit a snag</p><h1>Not this time.</h1><p>{{ message }}</p><a class="button button-dark" href="{{ url_for('index') }}">Return to the gallery</a></section>{% endblock %}

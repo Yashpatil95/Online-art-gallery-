@@ -1,13 +1,1 @@
-{% extends "layout.html" %}
-
-{% block title %}Order Success - E-Commerce Platform{% endblock %}
-
-{% block body %}
-<div class="row">
-    <div class="col-md-12 text-center">
-        <h2>Order Placed Successfully!</h2>
-        <p>Thank you for your purchase. Your order has been placed and you will receive a confirmation email shortly.</p>
-        <a href="/" class="btn btn-primary">Continue Shopping</a>
-    </div>
-</div>
-{% endblock %}
+{% extends "layout.html" %}{% block title %}Order confirmed — House of Arts{% endblock %}{% block body %}<section class="panel success-card"><span class="success-symbol" aria-hidden="true">✓</span><p class="eyebrow">Order #{{ order.id }}</p><h1>It’s yours.</h1><p>Your order has been placed for <strong>£{{ '%.2f'|format(order.total) }}</strong>. The details are safely recorded in your collection.</p><div class="hero-actions center-actions"><a class="button button-dark" href="{{ url_for('orders') }}">View order</a><a class="arrow-link" href="{{ url_for('index') }}#collection">Keep exploring <span>→</span></a></div></section>{% endblock %}

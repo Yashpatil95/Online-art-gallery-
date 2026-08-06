@@ -1,98 +1,28 @@
 {% extends "layout.html" %}
-
-{% block title %}
-    Home
-{% endblock %}
-
+{% block title %}Your studio — House of Arts{% endblock %}
 {% block body %}
-	<div class="container" id="topdiv4">
-		<nav class="navbar navbar-light bg-light">
-			<a href="{{ url_for('index')}}"><span class="navbar-brand mb-0 h1">View all Products</span></a>
-			<a class="btn btn-outline-info my-2 my-sm-0" href="{{url_for('logout')}}">Logout</a>
-		</nav>
-		{% if message %}
-			<div class="alert alert-success" role="alert">
-				{{ message }}
-			</div>
-		{% endif %}
-		<div class="row" id="index1">
-			<div class="col-sm-6">
-				<div class="card">
-      				<div class="card-body">
-        				<h5 class="card-title">Do you want to Add a new Product?</h5>
-        				<p class="card-text">Adding new products was never this easy.</p>
-        				<button class="btn btn-primary" id="add_new">Click here</button>
-      				</div>
-    			</div>
-  			</div>
-	  		<div class="col-sm-6">
-	    		<div class="card">
-	      			<div class="card-body">
-	        			<h5 class="card-title">Do you want to edit your products?</h5>
-	        			<p class="card-text">Editting products was never this easy.</p>
-	        			<button class="btn btn-primary" id="edit">Click here</button>
-	      			</div>
-	    		</div>
-	  		</div>
-		</div>
-		<div class="card w-75" id="topdiv2">
-			<form class="card-body" action="{{ url_for('home') }}" method="POST" enctype="multipart/form-data">
-				<h5 class="card-title">Add New Item</h5>
-				<div class="form-group">
-	    			<label for="category">Category</label>
-	    			<input type="text" class="form-control" name="category" required autofocus>
-	  			</div>
-	  			<div class="form-group">
-	    			<label for="category">Name</label>
-	    			<input type="text" class="form-control" name="pro_name" required>
-	  			</div>
-	  			<div class="form-group">
-	    			<label for="category">Description</label>
-	    			<input type="text" class="form-control" name="description">
-	  			</div>
-	  			<div class="form-group">
-	  				<label for="price">Price Range</label>
-    				<select class="form-control" name=price_range>
-						<option value="£10-£50">£10-£50</option>
-						<option value="£50-£100">£50-£100</option>
-						<option value="£100-£200">£100-£200</option>
-						<option value="£200-£500">£200-£500</option>
-						<option value="£500-£1000">£500-£1000</option>
-    				</select>
-  				</div>
-	  			<div class="form-group">
-	    			<label for="category">Comments</label>
-	    			<input type="text" class="form-control" name="comments">
-	  			</div>
-	  			<div class="form-group">
-	  				<label for="exampleFormControlFile1">Product Image</label>
-	    			<input type="file" class="form-control-file" name="image" accept="image/">
-	  			</div>
-	  			<button type="submit" class="btn btn-primary">Add</button>
-			</form>
-		</div>
-		<div id="topdiv3">
-			{% if rows %}
-				<div class="row">
-					{% for row in rows %}
-						<div class="card needspace" style="width: 18rem;">
-							<img src="{{ url_for('static_dir', path = 'images/'+row.filename) }}" class="card-img-top" alt="...">
-							<div class="card-body">
-			    				<h5 class="card-title">{{row.name}}</h5>
-			    				<p class="card-text">{{row.category}}</p>
-			  				</div>
-			  				<ul class="list-group list-group-flush">
-			  					<li class="list-group-item">{{row.description}}</li>
-			    				<li class="list-group-item">Price Range: {{row.price_range}}</li>
-			    				<li class="list-group-item">{{row.comments}}</li>
-			  				</ul>
-			  				<div class="card-body">
-			    				<a href="{{ url_for('edit', pro_id=row.pro_id) }}" class="card-link">Edit Product</a>
-			  				</div>
-						</div>
-					{% endfor %}
-				</div>
-			{% endif %}
-		</div>
-	</div>
+<header class="page-header"><div><p class="eyebrow">Seller studio</p><h1>Welcome back, {{ current_user.fullname.split()[0] }}.</h1></div><p>Manage your collection and share new work with collectors. Every submission is screened before it goes live.</p></header>
+<div class="dashboard-grid">
+  <section class="panel panel-pad sticky-panel">
+    <div class="panel-title"><div><p class="eyebrow">New listing</p><h2>Add artwork</h2></div><span class="status-tag">Auto-screened</span></div>
+    <form class="form-stack" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div><label for="pro_name">Artwork title</label><input id="pro_name" name="pro_name" placeholder="e.g. After the Rain" required></div>
+      <div><label for="category">Category</label><input id="category" name="category" placeholder="Painting, print, photography…" required></div>
+      <div><label for="description">Description</label><textarea id="description" name="description" placeholder="Tell collectors about the work, materials and story."></textarea></div>
+      <div class="form-grid"><div><label for="price">Price (£)</label><input id="price" name="price" type="number" min="0.01" step="0.01" placeholder="120.00" required></div><div><label for="stock">Available quantity</label><input id="stock" name="stock" type="number" min="0" placeholder="1" required></div></div>
+      <div><label for="comments">Edition or delivery notes</label><input id="comments" name="comments" placeholder="Optional"></div>
+      <div><label for="image">Artwork image</label><input id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.gif,.webp" required><span class="field-hint">JPG, PNG, GIF or WebP · maximum 5 MB</span></div>
+      <div class="safety-note"><span aria-hidden="true">◈</span><div><strong>Protected marketplace</strong>Your image and listing text are screened automatically. Nudity and sexual content are not permitted.</div></div>
+      <button class="button button-dark button-full">Screen and publish</button>
+    </form>
+  </section>
+  <section>
+    <div class="panel-title"><div><p class="eyebrow">Your collection</p><h2>{{ rows|length }} listed work{{ '' if rows|length == 1 else 's' }}</h2></div></div>
+    <div class="studio-list">
+      {% for row in rows %}<article class="studio-card"><img src="{{ url_for('static',filename='images/'+row.filename) }}" alt="{{ row.name }}"><div class="studio-card-copy"><div><p class="maker">{{ row.category }}</p><h3>{{ row.name }}</h3><p class="meta">£{{ '%.2f'|format(row.price) }} · {{ row.comments or 'Original artwork' }}</p><a class="arrow-link" href="{{ url_for('edit',pro_id=row.pro_id) }}">Edit listing <span>→</span></a></div><span class="inventory {{ 'inventory-low' if row.stock <= 2 else '' }}">{{ row.stock }} in stock</span></div></article>
+      {% else %}<div class="empty-state"><span class="empty-mark">○</span><h3>Your studio is ready</h3><p>Add your first artwork using the form.</p></div>{% endfor %}
+    </div>
+  </section>
+</div>
 {% endblock %}

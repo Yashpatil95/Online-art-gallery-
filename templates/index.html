@@ -1,82 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <title>House of Arts - Products</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
-</head>
-<body>
-    <nav class="navbar navbar-light bg-light">
-        <span class="navbar-brand mb-0 h1">House of Arts - Products</span>
-        <a class="my-2 my-sm-0" href="{{url_for('signup')}}">Are you a Merchant?</a>
-        <a href="{{url_for('user')}}">Are you a member ?</a>
-        <a href="{{url_for('view_cart')}}" class="btn btn-outline-primary">View Cart</a>
-    </nav>
+{% extends "layout.html" %}
+{% block title %}Original art for considered spaces — House of Arts{% endblock %}
+{% block body %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Independent art marketplace</p>
+    <h1>Live with art<br>you <em>feel.</em></h1>
+    <p class="hero-intro">Discover original pieces and limited editions, made by independent artists and selected for spaces with a point of view.</p>
+    <div class="hero-actions"><a class="button button-dark" href="#collection">Explore the collection</a>{% if not current_user %}<a class="arrow-link" href="{{ url_for('signup') }}">Sell your work <span>→</span></a>{% endif %}</div>
+    <div class="hero-proof"><div><strong>{{ rows|length }}</strong><span>works available</span></div><div><strong>{{ user_count }}</strong><span>community members</span></div><div><strong>100%</strong><span>screened listings</span></div></div>
+  </div>
+  <div class="hero-visual">
+    {% if recent_products %}<img src="{{ url_for('static', filename='images/' + recent_products[0].filename) }}" alt="{{ recent_products[0].name }} by {{ recent_products[0].seller.username }}"><div class="art-caption"><span>Featured work</span><strong>{{ recent_products[0].name }}</strong><small>£{{ '%.2f'|format(recent_products[0].price) }}</small></div>{% else %}<div class="hero-placeholder"><span>Your wall is waiting.</span></div>{% endif %}
+    <span class="hero-stamp">Original<br>work</span>
+  </div>
+</section>
 
-    <div class="container mt-4">
-        <h1>Welcome to House of Arts</h1>
-        <p>Total Users: {{ user_count }}</p>
+<section class="trust-strip" aria-label="Marketplace benefits"><span>Independent artists</span><span>Secure checkout</span><span>Content screened</span><span>Small-run originals</span></section>
 
-        <h2>Recent Products</h2>
-        <div class="row">
-            {% for product in recent_products %}
-            <div class="col-md-4 mb-4">
-                <div class="card">
-                    <img src="{{ url_for('static', filename='images/' + product.filename) }}" class="card-img-top" alt="{{ product.name }}">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ product.name }}</h5>
-                        <p class="card-text">{{ product.description }}</p>
-                        <p class="card-text"><strong>Price Range:</strong> {{ product.price_range }}</p>
-                        <p class="card-text"><strong>Category:</strong> {{ product.category }}</p>
-                        <p class="card-text"><small class="text-muted">By {{ product.username }}</small></p>
-                        {% if session.username %}
-                        <form action="{{ url_for('add_to_cart', product_id=product.pro_id) }}" method="post" style="display: inline;">
-                            <button type="submit" class="btn btn-primary">Add to Cart</button>
-                        </form>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
+<section id="collection" class="collection-section">
+  <div class="section-heading"><div><p class="eyebrow">The collection</p><h2>Find your next favourite.</h2></div><p>Art with personality, sourced directly from the people who make it.</p></div>
+  <form class="filter-panel" method="get" aria-label="Filter artwork">
+    <div class="search-field"><label for="q">Search the collection</label><input id="q" name="q" value="{{ search }}" placeholder="Try “abstract” or “coastal”"></div>
+    <div><label for="category">Category</label><select id="category" name="category"><option value="">All categories</option>{% for category in categories %}<option {% if category == selected_category %}selected{% endif %}>{{ category }}</option>{% endfor %}</select></div>
+    <div><label for="sort">Sort by</label><select id="sort" name="sort"><option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest first</option><option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Price: low to high</option><option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Price: high to low</option></select></div>
+    <button class="button button-accent">Show artwork</button>
+  </form>
 
-        <h2>All Products</h2>
-        <div class="row">
-            {% for product in rows %}
-            <div class="col-md-4 mb-4">
-                <div class="card">
-                    <img src="{{ url_for('static', filename='images/' + product.filename) }}" class="card-img-top" alt="{{ product.name }}">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ product.name }}</h5>
-                        <p class="card-text">{{ product.description }}</p>
-                        <p class="card-text"><strong>Price Range:</strong> {{ product.price_range }}</p>
-                        <p class="card-text"><strong>Category:</strong> {{ product.category }}</p>
-                        <p class="card-text"><small class="text-muted">By {{ product.username }}</small></p>
-                        {% if session.username %}
-                        <form action="{{ url_for('add_to_cart', product_id=product.pro_id) }}" method="post" style="display: inline;">
-                            <button type="submit" class="btn btn-primary">Add to Cart</button>
-                        </form>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
+  <div class="product-grid">
+    {% for product in rows %}
+      <article class="product-card">
+        <div class="product-image-wrap"><img src="{{ url_for('static', filename='images/' + product.filename) }}" alt="{{ product.name }}"><span class="category-pill">{{ product.category }}</span>{% if product.stock <= 3 %}<span class="stock-pill">Only {{ product.stock }} left</span>{% endif %}</div>
+        <div class="product-copy"><div><p class="maker">By {{ product.seller.username }}</p><h3>{{ product.name }}</h3></div><strong class="price">£{{ '%.2f'|format(product.price) }}</strong></div>
+        <p class="product-description">{{ product.description }}</p>
+        {% if product.comments %}<p class="product-spec">{{ product.comments }}</p>{% endif %}
+        {% if current_user and current_user.role == 'buyer' %}<form action="{{ url_for('add_to_cart', product_id=product.pro_id) }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-outline button-full">Add to bag</button></form>{% elif not current_user %}<a class="button button-outline button-full" href="{{ url_for('user_login') }}">Sign in to collect</a>{% else %}<p class="seller-view-label">Seller preview</p>{% endif %}
+      </article>
+    {% else %}<div class="empty-state full-span"><span class="empty-mark">○</span><h3>No pieces found</h3><p>Try a broader search or clear your selected category.</p><a class="button button-outline" href="{{ url_for('index') }}#collection">Reset filters</a></div>{% endfor %}
+  </div>
+</section>
 
-        <h2>Featured Sellers</h2>
-        <ul class="list-group">
-            {% for seller in featured_sellers %}
-            <li class="list-group-item">{{ seller.username }} - {{ seller.product_count }} products</li>
-            {% endfor %}
-        </ul>
-    </div>
+{% if featured_sellers %}<section class="artist-section"><div><p class="eyebrow">Meet the makers</p><h2>Artists worth knowing.</h2></div><div class="artist-list">{% for seller in featured_sellers %}<div class="artist-row"><span class="artist-avatar">{{ seller.username[0]|upper }}</span><div><strong>{{ seller.username }}</strong><small>Independent artist</small></div><span class="artist-count">{{ seller.product_count }} work{{ '' if seller.product_count == 1 else 's' }}</span></div>{% endfor %}</div></section>{% endif %}
 
-    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
-    <script type="text/javascript" src="{{ url_for('static', filename='index.js') }}"></script>
-</body>
-</html>
+<section class="seller-cta"><p class="eyebrow">For artists</p><h2>Your work deserves<br>a thoughtful audience.</h2><p>Open your digital studio, list original work and reach collectors who care about the story behind the piece.</p><a class="button button-light" href="{{ url_for('signup') }}">Start selling</a></section>
+{% endblock %}
